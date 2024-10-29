@@ -3,6 +3,7 @@
 
 package {
     default_applicable_licenses: ["external_rust_crates_serde_yaml_license"],
+    default_team: "trendy_team_android_rust",
 }
 
 license {
@@ -12,8 +13,9 @@ license {
     license_text: ["LICENSE"],
 }
 
-rust_library_host {
+rust_library {
     name: "libserde_yaml",
+    host_supported: true,
     crate_name: "serde_yaml",
     cargo_env_compat: true,
     cargo_pkg_version: "0.9.31",
@@ -26,4 +28,10 @@ rust_library_host {
         "libserde",
         "libunsafe_libyaml",
     ],
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+    product_available: true,
+    vendor_available: true,
 }
